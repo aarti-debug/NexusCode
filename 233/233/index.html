@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="NexusCode – Learn to code online with expert instructors. Explore courses in Web Dev, Python, AI and more."/>
+  <meta name="keywords" content="online learning, coding, web development, python, AI courses"/>
+  <meta name="author" content="NexusCode Team"/>
+  <title>NexusCode | Online Learning Platform</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    :root {
+      --green-dark:   #0a6640;
+      --green-main:   #16a864;
+      --green-light:  #3dd68c;
+      --green-pale:   #e6f9f0;
+      --white:        #ffffff;
+      --off-white:    #f4fdf8;
+      --text-dark:    #0d2b1e;
+      --text-mid:     #2e6b4e;
+      --text-muted:   #6b8f7e;
+      --border:       #c3e8d5;
+      --shadow:       0 8px 40px rgba(10,102,64,0.13);
+      --radius:       14px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--off-white); color: var(--text-dark); overflow-x: hidden; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* NAVBAR */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 999;
+      background: rgba(255,255,255,0.93); backdrop-filter: blur(14px);
+      border-bottom: 1.5px solid var(--border);
+      box-shadow: 0 2px 24px rgba(22,168,100,0.07);
+    }
+    .nav-inner {
+      max-width: 1200px; margin: auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 28px; height: 68px;
+    }
+    .logo { font-family: 'Syne', sans-serif; font-size: 1.65rem; font-weight: 800; color: var(--green-dark); letter-spacing: -1px; }
+    .logo span { color: var(--green-main); }
+    .nav-links { display: flex; align-items: center; gap: 8px; }
+    .nav-links a { padding: 8px 16px; border-radius: 30px; font-size: 0.92rem; font-weight: 500; color: var(--text-mid); transition: background 0.2s, color 0.2s; }
+    .nav-links a:hover, .nav-links a.active { background: var(--green-pale); color: var(--green-dark); }
+    .nav-links .btn-nav { background: var(--green-main); color: var(--white); padding: 9px 22px; border-radius: 30px; font-weight: 600; transition: background 0.2s, transform 0.15s; }
+    .nav-links .btn-nav:hover { background: var(--green-dark); transform: translateY(-1px); }
+    .hamburger { display: none; font-size: 1.5rem; cursor: pointer; color: var(--green-dark); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh; padding: 100px 28px 60px;
+      background: linear-gradient(135deg, #e8faf1 0%, #ffffff 50%, #d0f5e5 100%);
+      display: flex; align-items: center; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; top: -120px; right: -120px;
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, rgba(61,214,140,0.22) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: ''; position: absolute; bottom: -80px; left: -80px;
+      width: 360px; height: 360px;
+      background: radial-gradient(circle, rgba(22,168,100,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-inner { max-width: 1200px; margin: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--green-pale); border: 1.5px solid var(--green-light);
+      color: var(--green-dark); font-size: 0.82rem; font-weight: 600;
+      padding: 6px 16px; border-radius: 30px; margin-bottom: 22px;
+      animation: fadeDown 0.7s ease both;
+    }
+    .hero-badge i { color: var(--green-main); }
+    .hero h1 {
+      font-family: 'Syne', sans-serif; font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 800; line-height: 1.13; color: var(--text-dark);
+      animation: fadeDown 0.8s 0.1s ease both;
+    }
+    .hero h1 .highlight { color: var(--green-main); position: relative; }
+    .hero h1 .highlight::after {
+      content: ''; position: absolute; bottom: 2px; left: 0; right: 0;
+      height: 4px; background: var(--green-light); border-radius: 2px; opacity: 0.5;
+    }
+    .hero p { margin-top: 20px; font-size: 1.08rem; color: var(--text-muted); line-height: 1.75; max-width: 480px; animation: fadeDown 0.8s 0.2s ease both; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 34px; animation: fadeDown 0.8s 0.3s ease both; }
+    .btn-primary {
+      background: var(--green-main); color: var(--white); padding: 14px 32px;
+      border-radius: 40px; font-size: 1rem; font-weight: 600; border: none; cursor: pointer;
+      box-shadow: 0 4px 20px rgba(22,168,100,0.35);
+      transition: background 0.2s, transform 0.15s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover { background: var(--green-dark); transform: translateY(-2px); }
+    .btn-secondary {
+      background: transparent; color: var(--green-dark); padding: 14px 32px;
+      border-radius: 40px; font-size: 1rem; font-weight: 600;
+      border: 2px solid var(--green-main); cursor: pointer;
+      transition: background 0.2s, color 0.2s, transform 0.15s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-secondary:hover { background: var(--green-pale); transform: translateY(-2px); }
+    .hero-stats { display: flex; gap: 32px; margin-top: 42px; animation: fadeDown 0.8s 0.4s ease both; }
+    .stat { text-align: center; }
+    .stat strong { display: block; font-family: 'Space Mono', monospace; font-size: 1.6rem; color: var(--green-dark); font-weight: 700; }
+    .stat span { font-size: 0.8rem; color: var(--text-muted); }
+
+    .hero-visual { position: relative; animation: fadeUp 0.9s 0.2s ease both; }
+    .hero-card { background: var(--white); border-radius: 22px; box-shadow: var(--shadow); overflow: hidden; border: 1.5px solid var(--border); }
+    .hero-card-header { background: linear-gradient(135deg, var(--green-dark), var(--green-main)); padding: 22px 24px; color: white; }
+    .hero-card-header h3 { font-family: 'Syne', sans-serif; font-size: 1.1rem; }
+    .hero-card-header p { font-size: 0.82rem; opacity: 0.8; margin-top: 4px; }
+    .progress-list { padding: 20px 24px; display: flex; flex-direction: column; gap: 16px; }
+    .progress-item label { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-mid); margin-bottom: 6px; }
+    .progress-bar { height: 8px; background: var(--green-pale); border-radius: 10px; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 10px; background: linear-gradient(90deg, var(--green-main), var(--green-light)); }
+    .floating-badge {
+      position: absolute; background: white; border-radius: 14px;
+      padding: 10px 16px; box-shadow: var(--shadow); border: 1.5px solid var(--border);
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.82rem; font-weight: 600; color: var(--text-dark);
+      animation: float 3s ease-in-out infinite;
+    }
+    .fb1 { top: -18px; right: -18px; }
+    .fb2 { bottom: -18px; left: -18px; }
+    .floating-badge i { color: var(--green-main); font-size: 1.2rem; }
+
+    /* MARQUEE */
+    .marquee-section { background: var(--green-dark); padding: 16px 0; overflow: hidden; }
+    .marquee-track { display: flex; gap: 48px; animation: marquee 22s linear infinite; white-space: nowrap; }
+    .marquee-item { color: rgba(255,255,255,0.75); font-size: 0.88rem; font-weight: 500; display: inline-flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .marquee-item i { color: var(--green-light); }
+
+    /* SECTIONS */
+    .section { padding: 90px 28px; }
+    .section-inner { max-width: 1200px; margin: auto; }
+    .section-title { text-align: center; margin-bottom: 56px; }
+    .section-title .tag { display: inline-block; background: var(--green-pale); color: var(--green-dark); font-size: 0.8rem; font-weight: 700; padding: 5px 16px; border-radius: 30px; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 1px; }
+    .section-title h2 { font-family: 'Syne', sans-serif; font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 800; color: var(--text-dark); line-height: 1.2; }
+    .section-title p { color: var(--text-muted); margin-top: 12px; font-size: 1rem; max-width: 520px; margin-left: auto; margin-right: auto; }
+
+    /* FEATURES */
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; }
+    .feature-card { background: var(--white); border-radius: var(--radius); border: 1.5px solid var(--border); padding: 32px 26px; transition: transform 0.2s, box-shadow 0.2s; }
+    .feature-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .feature-icon { width: 54px; height: 54px; border-radius: 14px; background: var(--green-pale); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: var(--green-main); margin-bottom: 18px; }
+    .feature-card h3 { font-family: 'Syne', sans-serif; font-size: 1.08rem; font-weight: 700; margin-bottom: 10px; }
+    .feature-card p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.65; }
+
+    /* COURSES */
+    .courses-section { background: var(--white); }
+    .courses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px; }
+    .course-card { border-radius: var(--radius); overflow: hidden; border: 1.5px solid var(--border); background: var(--off-white); transition: transform 0.22s, box-shadow 0.22s; }
+    .course-card:hover { transform: translateY(-7px); box-shadow: var(--shadow); }
+    .course-thumb { height: 168px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .course-thumb .thumb-icon { font-size: 3.5rem; }
+    .thumb-web   { background: linear-gradient(135deg, #e0faf0, #b6f0d2); }
+    .thumb-python{ background: linear-gradient(135deg, #fef9e7, #fde68a); }
+    .thumb-ai    { background: linear-gradient(135deg, #eef2ff, #c7d2fe); }
+    .course-badge { position: absolute; top: 12px; left: 12px; background: var(--green-main); color: white; font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 20px; }
+    .course-body { padding: 20px; }
+    .course-body h3 { font-family: 'Syne', sans-serif; font-size: 1.02rem; font-weight: 700; margin-bottom: 8px; }
+    .course-meta { display: flex; gap: 14px; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 14px; }
+    .course-meta span { display: flex; align-items: center; gap: 5px; }
+    .course-footer { display: flex; justify-content: space-between; align-items: center; }
+    .course-price { font-family: 'Space Mono', monospace; font-size: 1.1rem; font-weight: 700; color: var(--green-dark); }
+    .btn-enroll { background: var(--green-main); color: white; padding: 8px 18px; border-radius: 30px; font-size: 0.82rem; font-weight: 600; border: none; cursor: pointer; transition: background 0.2s; }
+    .btn-enroll:hover { background: var(--green-dark); }
+
+    /* TABLE */
+    .table-wrap { overflow-x: auto; margin-top: 48px; }
+    table { width: 100%; border-collapse: collapse; background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); font-size: 0.9rem; }
+    thead { background: var(--green-dark); color: var(--white); }
+    thead th { padding: 15px 20px; text-align: left; font-family: 'Syne', sans-serif; font-weight: 600; }
+    tbody tr { border-bottom: 1px solid var(--border); }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--green-pale); }
+    tbody td { padding: 13px 20px; color: var(--text-dark); }
+    .tag-pill { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+    .tag-beginner { background: #d1fae5; color: #065f46; }
+    .tag-intermediate { background: #fef3c7; color: #92400e; }
+    .tag-advanced { background: #ede9fe; color: #4c1d95; }
+
+    /* TESTIMONIALS */
+    .testimonials-section { background: var(--green-pale); }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .testimonial-card { background: var(--white); border-radius: var(--radius); border: 1.5px solid var(--border); padding: 28px; }
+    .stars { color: #f59e0b; font-size: 0.9rem; margin-bottom: 12px; }
+    .testimonial-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+    .avatar { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: white; font-size: 1rem; }
+    .av1 { background: var(--green-main); }
+    .av2 { background: #f59e0b; }
+    .av3 { background: #6366f1; }
+    .testi-author strong { font-size: 0.9rem; font-weight: 600; }
+    .testi-author span { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* NEWSLETTER */
+    .newsletter-section { background: linear-gradient(135deg, var(--green-dark), var(--green-main)); padding: 70px 28px; text-align: center; }
+    .newsletter-section h2 { font-family: 'Syne', sans-serif; font-size: clamp(1.8rem, 4vw, 2.6rem); color: white; font-weight: 800; margin-bottom: 12px; }
+    .newsletter-section p { color: rgba(255,255,255,0.8); font-size: 1rem; margin-bottom: 32px; }
+    .newsletter-form { display: flex; gap: 0; max-width: 500px; margin: auto; background: white; border-radius: 40px; overflow: hidden; box-shadow: 0 8px 32px rgba(0,0,0,0.15); }
+    .newsletter-form input { flex: 1; border: none; outline: none; padding: 15px 22px; font-size: 0.95rem; color: var(--text-dark); background: transparent; }
+    .newsletter-form button { background: var(--green-dark); color: white; border: none; padding: 15px 28px; font-weight: 700; font-size: 0.9rem; cursor: pointer; border-radius: 40px; transition: background 0.2s; }
+    .newsletter-form button:hover { background: #073d26; }
+
+    /* FOOTER */
+    footer { background: var(--text-dark); color: rgba(255,255,255,0.75); padding: 60px 28px 28px; }
+    .footer-inner { max-width: 1200px; margin: auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .footer-brand .logo { font-size: 1.4rem; margin-bottom: 14px; }
+    .footer-brand p { font-size: 0.85rem; line-height: 1.7; max-width: 240px; }
+    .social-links { display: flex; gap: 10px; margin-top: 18px; }
+    .social-links a { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.7); font-size: 0.9rem; transition: background 0.2s, color 0.2s; }
+    .social-links a:hover { background: var(--green-main); color: white; }
+    .footer-col h4 { color: white; font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; margin-bottom: 18px; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a { font-size: 0.85rem; color: rgba(255,255,255,0.6); transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--green-light); }
+    .footer-bottom { max-width: 1200px; margin: 24px auto 0; display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: rgba(255,255,255,0.4); flex-wrap: wrap; gap: 10px; }
+
+    /* ANIMATIONS */
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-22px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* RESPONSIVE */
+    @media (max-width: 992px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .hero p { margin: 20px auto 0; }
+      .hero-btns { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .hero-visual { max-width: 420px; margin: auto; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 68px; left: 0; right: 0; background: white; padding: 20px; border-bottom: 1px solid var(--border); }
+      .nav-links.open { display: flex; }
+      .hamburger { display: block; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .fb1, .fb2 { display: none; }
+    }
+    @media (max-width: 480px) {
+      .hero-stats { flex-direction: column; gap: 16px; }
+      .newsletter-form { flex-direction: column; border-radius: var(--radius); }
+      .newsletter-form button { border-radius: 0 0 var(--radius) var(--radius); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">Nexus<span>Code</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html" class="btn-nav"><i class="fa fa-sign-in-alt"></i> Login</a></li>
+    </ul>
+    <span class="hamburger" onclick="toggleNav()"><i class="fa fa-bars"></i></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge"><i class="fa fa-bolt"></i> #1 Online Coding Platform</div>
+      <h1>Learn to Code.<br>Build Your <span class="highlight">Future</span>.</h1>
+      <p>NexusCode offers expert-led courses in Web Development, Python, AI, and more. Start free, learn at your own pace, and get certified.</p>
+      <div class="hero-btns">
+        <a href="courses.html" class="btn-primary"><i class="fa fa-play-circle"></i> Explore Courses</a>
+        <a href="about.html" class="btn-secondary"><i class="fa fa-info-circle"></i> Learn More</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>25K+</strong><span>Students</span></div>
+        <div class="stat"><strong>120+</strong><span>Courses</span></div>
+        <div class="stat"><strong>98%</strong><span>Satisfaction</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="floating-badge fb1"><i class="fa fa-trophy"></i> Top Rated Platform</div>
+      <div class="hero-card">
+        <div class="hero-card-header">
+          <h3>My Learning Dashboard</h3>
+          <p>3 courses in progress</p>
+        </div>
+        <div class="progress-list">
+          <div class="progress-item">
+            <label><span>🌐 Web Development</span><span>72%</span></label>
+            <div class="progress-bar"><div class="progress-fill" style="width:72%"></div></div>
+          </div>
+          <div class="progress-item">
+            <label><span>🐍 Python Basics</span><span>45%</span></label>
+            <div class="progress-bar"><div class="progress-fill" style="width:45%"></div></div>
+          </div>
+          <div class="progress-item">
+            <label><span>🤖 AI Fundamentals</span><span>18%</span></label>
+            <div class="progress-bar"><div class="progress-fill" style="width:18%"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="floating-badge fb2"><i class="fa fa-certificate"></i> Get Certified Today</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item"><i class="fa fa-check-circle"></i> HTML & CSS</span>
+    <span class="marquee-item"><i class="fa fa-check-circle"></i> JavaScript</span>
+    <span class="marquee-item"><i class="fa fa-check-circle"></i> Python</span>
+    <span class="marquee-item"><i class="fa fa-check-circle"></i> React.js</span>
+    <span class="marquee-item"><i class="fa fa-check-circle"></i> Machine Learning</span>
+    <span class="marquee-item"><i class="fa fa-check-circle"></i> Data Science</span>
+    <span class="marquee-item"><i class="fa fa-check-circle"></i> Node.js</span>
+    <span class="marquee-item"><i class="fa fa-check-circle"></i> MySQL</span>
+    <span class="marquee-item"><i class="fa fa-check-circle"></i> UI/UX Design</span>
+    <span class="marquee-item"><i class="fa fa-check-circle"></i> HTML & CSS</span>
+    <span class="marquee-item"><i class="fa fa-check-circle"></i> JavaScript</span>
+    <span class="marquee-item"><i class="fa fa-check-circle"></i> Python</span>
+    <span class="marquee-item"><i class="fa fa-check-circle"></i> React.js</span>
+    <span class="marquee-item"><i class="fa fa-check-circle"></i> Machine Learning</span>
+    <span class="marquee-item"><i class="fa fa-check-circle"></i> Data Science</span>
+    <span class="marquee-item"><i class="fa fa-check-circle"></i> Node.js</span>
+    <span class="marquee-item"><i class="fa fa-check-circle"></i> MySQL</span>
+    <span class="marquee-item"><i class="fa fa-check-circle"></i> UI/UX Design</span>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-title">
+      <div class="tag">Why NexusCode?</div>
+      <h2>Everything You Need to Succeed</h2>
+      <p>We combine the best tools, instructors, and community to give you a world-class learning experience.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa fa-video"></i></div>
+        <h3>HD Video Lessons</h3>
+        <p>Crystal-clear video content recorded by expert instructors with real-world experience.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa fa-certificate"></i></div>
+        <h3>Industry Certificates</h3>
+        <p>Earn certificates recognised by top companies. Boost your resume and career instantly.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa fa-users"></i></div>
+        <h3>Live Community</h3>
+        <p>Join 25,000+ learners. Ask questions, share projects, and grow together.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa fa-mobile-alt"></i></div>
+        <h3>Learn Anywhere</h3>
+        <p>Access all courses on mobile, tablet, or desktop. Download and learn offline too.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa fa-code"></i></div>
+        <h3>Live Code Editor</h3>
+        <p>Practice coding in our built-in editor. Write, run, and test code right in your browser.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fa fa-clock"></i></div>
+        <h3>Learn at Your Pace</h3>
+        <p>No deadlines. Start and stop whenever you want. Lifetime access to all enrolled courses.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POPULAR COURSES -->
+<section class="section courses-section">
+  <div class="section-inner">
+    <div class="section-title">
+      <div class="tag">Popular Courses</div>
+      <h2>Top Picks for You</h2>
+      <p>Handpicked by our experts. Start any course today — the first lesson is always free!</p>
+    </div>
+    <div class="courses-grid">
+      <div class="course-card">
+        <div class="course-thumb thumb-web">
+          <span class="course-badge">Bestseller</span>
+          <span class="thumb-icon">🌐</span>
+        </div>
+        <div class="course-body">
+          <h3>Full Stack Web Development</h3>
+          <div class="course-meta">
+            <span><i class="fa fa-clock"></i> 48 hrs</span>
+            <span><i class="fa fa-star" style="color:#f59e0b"></i> 4.9</span>
+            <span><i class="fa fa-user"></i> 8,200</span>
+          </div>
+          <div class="course-footer">
+            <span class="course-price">₹999</span>
+            <a href="courses.html"><button class="btn-enroll">Enroll Now</button></a>
+          </div>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="course-thumb thumb-python">
+          <span class="course-badge">New</span>
+          <span class="thumb-icon">🐍</span>
+        </div>
+        <div class="course-body">
+          <h3>Python for Beginners</h3>
+          <div class="course-meta">
+            <span><i class="fa fa-clock"></i> 30 hrs</span>
+            <span><i class="fa fa-star" style="color:#f59e0b"></i> 4.8</span>
+            <span><i class="fa fa-user"></i> 6,500</span>
+          </div>
+          <div class="course-footer">
+            <span class="course-price">₹799</span>
+            <a href="courses.html"><button class="btn-enroll">Enroll Now</button></a>
+          </div>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="course-thumb thumb-ai">
+          <span class="course-badge">Hot 🔥</span>
+          <span class="thumb-icon">🤖</span>
+        </div>
+        <div class="course-body">
+          <h3>AI & Machine Learning</h3>
+          <div class="course-meta">
+            <span><i class="fa fa-clock"></i> 56 hrs</span>
+            <span><i class="fa fa-star" style="color:#f59e0b"></i> 4.9</span>
+            <span><i class="fa fa-user"></i> 5,100</span>
+          </div>
+          <div class="course-footer">
+            <span class="course-price">₹1,299</span>
+            <a href="courses.html"><button class="btn-enroll">Enroll Now</button></a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Course Table -->
+    <div class="table-wrap">
+      <table>
+        <caption style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;padding:16px;text-align:left;color:var(--text-dark);">📋 Course Comparison Table</caption>
+        <thead>
+          <tr>
+            <th>Course Name</th>
+            <th>Duration</th>
+            <th>Level</th>
+            <th>Rating</th>
+            <th>Price</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Full Stack Web Dev</strong></td>
+            <td>48 Hours</td>
+            <td><span class="tag-pill tag-intermediate">Intermediate</span></td>
+            <td>⭐ 4.9</td>
+            <td>₹999</td>
+            <td><a href="courses.html" style="color:var(--green-main);font-weight:600;">Enroll →</a></td>
+          </tr>
+          <tr>
+            <td><strong>Python Basics</strong></td>
+            <td>30 Hours</td>
+            <td><span class="tag-pill tag-beginner">Beginner</span></td>
+            <td>⭐ 4.8</td>
+            <td>₹799</td>
+            <td><a href="courses.html" style="color:var(--green-main);font-weight:600;">Enroll →</a></td>
+          </tr>
+          <tr>
+            <td><strong>AI & Machine Learning</strong></td>
+            <td>56 Hours</td>
+            <td><span class="tag-pill tag-advanced">Advanced</span></td>
+            <td>⭐ 4.9</td>
+            <td>₹1,299</td>
+            <td><a href="courses.html" style="color:var(--green-main);font-weight:600;">Enroll →</a></td>
+          </tr>
+          <tr>
+            <td><strong>UI/UX Design</strong></td>
+            <td>22 Hours</td>
+            <td><span class="tag-pill tag-beginner">Beginner</span></td>
+            <td>⭐ 4.7</td>
+            <td>₹699</td>
+            <td><a href="courses.html" style="color:var(--green-main);font-weight:600;">Enroll →</a></td>
+          </tr>
+          <tr>
+            <td><strong>MySQL Database</strong></td>
+            <td>18 Hours</td>
+            <td><span class="tag-pill tag-intermediate">Intermediate</span></td>
+            <td>⭐ 4.6</td>
+            <td>₹599</td>
+            <td><a href="courses.html" style="color:var(--green-main);font-weight:600;">Enroll →</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials-section">
+  <div class="section-inner">
+    <div class="section-title">
+      <div class="tag">Testimonials</div>
+      <h2>What Our Students Say</h2>
+      <p>Real stories from real learners who changed their careers with NexusCode.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"NexusCode completely changed my career. I went from zero coding knowledge to landing a full stack job in 6 months!"</p>
+        <div class="testi-author">
+          <div class="avatar av1">A</div>
+          <div><strong>Aarav Sharma</strong><br><span>Software Engineer, Pune</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"The Python course is the best I've taken. The instructor explains everything so clearly. 100% recommended!"</p>
+        <div class="testi-author">
+          <div class="avatar av2">P</div>
+          <div><strong>Priya Desai</strong><br><span>Data Analyst, Mumbai</span></div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★☆</div>
+        <p>"I love the live code editor. Being able to practice right inside the browser makes learning 10x faster."</p>
+        <div class="testi-author">
+          <div class="avatar av3">R</div>
+          <div><strong>Rohan Patil</strong><br><span>Freelance Developer, Sangli</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section">
+  <div style="max-width:700px;margin:auto">
+    <h2>Get Free Learning Resources 🎁</h2>
+    <p>Subscribe to our newsletter and get weekly tips, course updates, and exclusive offers.</p>
+    <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+      <input type="email" name="email" placeholder="Enter your email address..." required aria-label="Email"/>
+      <button type="submit">Subscribe <i class="fa fa-arrow-right"></i></button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">Nexus<span>Code</span></div>
+      <p>Empowering learners worldwide with quality coding education. Build real skills, get certified, and land your dream job.</p>
+      <div class="social-links">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Courses</h4>
+      <ul>
+        <li><a href="courses.html">Web Development</a></li>
+        <li><a href="courses.html">Python</a></li>
+        <li><a href="courses.html">AI &amp; ML</a></li>
+        <li><a href="courses.html">UI/UX Design</a></li>
+        <li><a href="courses.html">Database (SQL)</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="contact.html">Help Center</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#">Refund Policy</a></li>
+        <li><a href="#">FAQs</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2025 NexusCode. All rights reserved.</span>
+    <span>Made with <span style="color:var(--green-light)">♥</span> for learners worldwide.</span>
+  </div>
+</footer>
+
+<script>
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+  function subscribeNewsletter(e) {
+    e.preventDefault();
+    alert('🎉 Thank you for subscribing to NexusCode Newsletter!');
+    e.target.reset();
+  }
+</script>
+</body>
+</html>

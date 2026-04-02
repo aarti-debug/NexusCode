@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="NexusCode Courses – Browse all coding courses in Web Dev, Python, AI, Design and more."/>
+  <meta name="keywords" content="online courses, web development, python, AI, coding, NexusCode"/>
+  <meta name="author" content="NexusCode Team"/>
+  <title>NexusCode | Courses</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <style>
+    :root {
+      --green-dark:  #0a6640;
+      --green-main:  #16a864;
+      --green-light: #3dd68c;
+      --green-pale:  #e6f9f0;
+      --white:       #ffffff;
+      --off-white:   #f4fdf8;
+      --text-dark:   #0d2b1e;
+      --text-mid:    #2e6b4e;
+      --text-muted:  #6b8f7e;
+      --border:      #c3e8d5;
+      --shadow:      0 8px 40px rgba(10,102,64,0.13);
+      --radius:      14px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--off-white); color: var(--text-dark); overflow-x: hidden; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* NAVBAR */
+    nav { position: fixed; top: 0; left: 0; width: 100%; z-index: 999; background: rgba(255,255,255,0.95); backdrop-filter: blur(14px); border-bottom: 1.5px solid var(--border); box-shadow: 0 2px 24px rgba(22,168,100,0.07); }
+    .nav-inner { max-width: 1200px; margin: auto; display: flex; align-items: center; justify-content: space-between; padding: 0 28px; height: 68px; gap: 16px; }
+    .logo { font-family: 'Syne', sans-serif; font-size: 1.65rem; font-weight: 800; color: var(--green-dark); letter-spacing: -1px; white-space: nowrap; }
+    .logo span { color: var(--green-main); }
+    .nav-links { display: flex; align-items: center; gap: 8px; }
+    .nav-links a { padding: 8px 16px; border-radius: 30px; font-size: 0.92rem; font-weight: 500; color: var(--text-mid); transition: background 0.2s, color 0.2s; white-space: nowrap; }
+    .nav-links a:hover, .nav-links a.active { background: var(--green-pale); color: var(--green-dark); }
+    .nav-links .btn-nav { background: var(--green-main); color: var(--white); padding: 9px 22px; border-radius: 30px; font-weight: 600; }
+    .nav-links .btn-nav:hover { background: var(--green-dark); }
+    .hamburger { display: none; font-size: 1.5rem; cursor: pointer; color: var(--green-dark); }
+
+    /* SEARCH BAR */
+    .search-wrap { position: relative; }
+    .search-bar { display: flex; align-items: center; gap: 8px; background: var(--green-pale); border: 1.5px solid var(--border); border-radius: 30px; padding: 7px 16px; width: 220px; transition: border 0.2s, box-shadow 0.2s; cursor: text; }
+    .search-bar:focus-within { border-color: var(--green-main); box-shadow: 0 0 0 3px rgba(22,168,100,0.13); }
+    .search-bar i { color: var(--text-muted); font-size: 0.85rem; }
+    .search-bar input { border: none; outline: none; background: transparent; font-size: 0.88rem; color: var(--text-dark); width: 100%; }
+    .search-bar input::placeholder { color: var(--text-muted); }
+
+    /* SEARCH DROPDOWN */
+    .search-dropdown { display: none; position: absolute; top: calc(100% + 10px); left: 0; width: 300px; background: white; border-radius: var(--radius); border: 1.5px solid var(--border); box-shadow: var(--shadow); z-index: 1000; overflow: hidden; }
+    .search-dropdown.show { display: block; animation: fadeUp 0.18s ease; }
+    .sd-header { padding: 10px 14px; font-size: 0.74rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; background: var(--green-pale); border-bottom: 1px solid var(--border); }
+    .sd-item { display: flex; align-items: center; gap: 10px; padding: 10px 14px; cursor: pointer; border-bottom: 1px solid var(--border); transition: background 0.15s; }
+    .sd-item:last-child { border-bottom: none; }
+    .sd-item:hover { background: var(--green-pale); }
+    .sd-ico { width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+    .sd-info strong { display: block; font-size: 0.86rem; color: var(--text-dark); font-weight: 600; }
+    .sd-info span { font-size: 0.74rem; color: var(--text-muted); }
+
+    /* COURSE INFO POPUP */
+    .course-popup { display: none; position: absolute; top: calc(100% + 10px); left: 0; width: 310px; background: white; border-radius: var(--radius); border: 1.5px solid var(--border); box-shadow: 0 12px 40px rgba(10,102,64,0.18); z-index: 1001; overflow: hidden; }
+    .course-popup.show { display: block; animation: fadeUp 0.18s ease; }
+    .cp-header { padding: 14px 16px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); }
+    .cp-icon { font-size: 1.8rem; width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .cp-header h4 { font-family: 'Syne', sans-serif; font-size: 0.96rem; font-weight: 700; }
+    .cp-header p { font-size: 0.74rem; color: var(--text-muted); margin-top: 2px; }
+    .cp-desc { font-size: 0.81rem; color: var(--text-muted); line-height: 1.6; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+    .cp-rows { padding: 10px 16px; display: flex; flex-direction: column; gap: 7px; }
+    .cp-row { display: flex; justify-content: space-between; font-size: 0.81rem; }
+    .cp-row span:first-child { color: var(--text-muted); }
+    .cp-row span:last-child { font-weight: 600; color: var(--text-dark); }
+    .cp-foot { padding: 11px 14px; background: var(--green-pale); display: flex; gap: 8px; }
+    .cp-back { background: white; color: var(--green-dark); border: 1.5px solid var(--green-main); border-radius: 30px; padding: 8px 14px; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+    .cp-back:hover { background: #d4f5e5; }
+    .cp-enroll { flex: 1; background: var(--green-main); color: white; border: none; border-radius: 30px; padding: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: background 0.2s; }
+    .cp-enroll:hover { background: var(--green-dark); }
+
+    /* PAGE HERO */
+    .page-hero { padding: 110px 28px 50px; background: linear-gradient(135deg, #e8faf1, #ffffff, #d0f5e5); text-align: center; }
+    .page-hero .tag { display: inline-block; background: var(--green-pale); color: var(--green-dark); font-size: 0.78rem; font-weight: 700; padding: 5px 16px; border-radius: 30px; margin-bottom: 14px; text-transform: uppercase; letter-spacing: 1px; }
+    .page-hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; color: var(--text-dark); }
+    .page-hero h1 span { color: var(--green-main); }
+    .page-hero p { color: var(--text-muted); font-size: 1rem; margin-top: 12px; max-width: 500px; margin-left: auto; margin-right: auto; }
+
+    /* FILTER BAR */
+    .filter-bar { background: var(--white); border-bottom: 1.5px solid var(--border); padding: 14px 28px; position: sticky; top: 68px; z-index: 90; }
+    .filter-inner { max-width: 1200px; margin: auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .filter-btn { padding: 8px 18px; border-radius: 30px; border: 1.5px solid var(--border); background: var(--white); color: var(--text-mid); font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: all 0.2s; }
+    .filter-btn:hover, .filter-btn.active { background: var(--green-main); color: white; border-color: var(--green-main); }
+    .filter-count { margin-left: auto; font-size: 0.82rem; color: var(--text-muted); }
+
+    /* COURSES GRID */
+    .courses-section { padding: 50px 28px 80px; }
+    .courses-inner { max-width: 1200px; margin: auto; }
+    .courses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 26px; }
+    .course-card { background: var(--white); border-radius: var(--radius); border: 1.5px solid var(--border); overflow: hidden; transition: transform 0.22s, box-shadow 0.22s; cursor: pointer; }
+    .course-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .course-thumb { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 3.2rem; position: relative; }
+    .t-web    { background: linear-gradient(135deg,#e0faf0,#b6f0d2); }
+    .t-python { background: linear-gradient(135deg,#fef9e7,#fde68a); }
+    .t-ai     { background: linear-gradient(135deg,#eef2ff,#c7d2fe); }
+    .t-uiux   { background: linear-gradient(135deg,#fff1f2,#fecdd3); }
+    .t-sql    { background: linear-gradient(135deg,#f0fdfa,#99f6e4); }
+    .t-mobile { background: linear-gradient(135deg,#f5f3ff,#ddd6fe); }
+    .c-badge { position: absolute; top: 12px; left: 12px; background: var(--green-main); color: white; font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
+    .c-badge.hot  { background: #ef4444; }
+    .c-badge.new  { background: #3b82f6; }
+    .c-badge.free { background: #f59e0b; }
+    .c-body { padding: 18px; }
+    .c-body h3 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .c-instructor { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 10px; }
+    .c-instructor i { color: var(--green-main); margin-right: 4px; }
+    .c-meta { display: flex; gap: 12px; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 14px; }
+    .c-meta span { display: flex; align-items: center; gap: 4px; }
+    .c-footer { display: flex; justify-content: space-between; align-items: center; }
+    .c-price { font-family: 'Space Mono', monospace; font-size: 1.05rem; font-weight: 700; color: var(--green-dark); }
+    .c-price .old { text-decoration: line-through; font-size: 0.78rem; color: var(--text-muted); margin-left: 5px; font-family: 'Inter', sans-serif; font-weight: 400; }
+    .btn-enroll { background: var(--green-main); color: white; padding: 8px 16px; border-radius: 30px; font-size: 0.8rem; font-weight: 600; border: none; cursor: pointer; transition: background 0.2s; }
+    .btn-enroll:hover { background: var(--green-dark); }
+
+    /* TABLE */
+    .table-section { padding: 0 28px 80px; }
+    .table-inner { max-width: 1200px; margin: auto; }
+    .table-title { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800; margin-bottom: 22px; color: var(--text-dark); }
+    .table-wrap { overflow-x: auto; border-radius: var(--radius); box-shadow: var(--shadow); }
+    table { width: 100%; border-collapse: collapse; background: var(--white); font-size: 0.88rem; }
+    thead { background: var(--green-dark); color: white; }
+    thead th { padding: 14px 18px; text-align: left; font-family: 'Syne', sans-serif; font-weight: 600; white-space: nowrap; }
+    tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--green-pale); }
+    tbody td { padding: 13px 18px; }
+    .lvl { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 0.73rem; font-weight: 600; }
+    .lvl-b { background:#d1fae5; color:#065f46; }
+    .lvl-i { background:#fef3c7; color:#92400e; }
+    .lvl-a { background:#ede9fe; color:#4c1d95; }
+    .tbl-link { color: var(--green-main); font-weight: 600; }
+    .tbl-link:hover { text-decoration: underline; }
+
+    /* MODAL */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(4px); z-index: 2000; align-items: center; justify-content: center; }
+    .modal-overlay.show { display: flex; }
+    .modal { background: white; border-radius: 20px; width: 90%; max-width: 460px; box-shadow: 0 20px 60px rgba(0,0,0,0.2); overflow: hidden; animation: fadeUp 0.25s ease; }
+    .modal-header { background: linear-gradient(135deg, var(--green-dark), var(--green-main)); padding: 22px 24px; color: white; display: flex; justify-content: space-between; align-items: center; }
+    .modal-header h3 { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 700; }
+    .modal-close { background: rgba(255,255,255,0.2); border: none; color: white; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; }
+    .modal-body { padding: 24px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 0.84rem; font-weight: 600; color: var(--text-mid); margin-bottom: 6px; }
+    .form-group input, .form-group select { width: 100%; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: var(--radius); font-size: 0.9rem; color: var(--text-dark); outline: none; transition: border 0.2s; font-family: 'Inter', sans-serif; }
+    .form-group input:focus, .form-group select:focus { border-color: var(--green-main); box-shadow: 0 0 0 3px rgba(22,168,100,0.1); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .modal-footer-btns { padding: 0; margin-top: 4px; display: flex; gap: 10px; }
+    .btn-submit { flex: 1; background: var(--green-main); color: white; border: none; border-radius: 30px; padding: 13px; font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: background 0.2s; }
+    .btn-submit:hover { background: var(--green-dark); }
+    .btn-cancel { background: var(--green-pale); color: var(--green-dark); border: none; border-radius: 30px; padding: 13px 20px; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+
+    /* FOOTER */
+    footer { background: var(--text-dark); color: rgba(255,255,255,0.75); padding: 50px 28px 24px; }
+    .footer-inner { max-width: 1200px; margin: auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 36px; padding-bottom: 36px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .footer-brand .logo { font-size: 1.4rem; margin-bottom: 12px; }
+    .footer-brand p { font-size: 0.84rem; line-height: 1.7; max-width: 230px; }
+    .social-links { display: flex; gap: 10px; margin-top: 16px; }
+    .social-links a { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.7); font-size: 0.85rem; transition: background 0.2s; }
+    .social-links a:hover { background: var(--green-main); color: white; }
+    .footer-col h4 { color: white; font-family: 'Syne', sans-serif; font-size: 0.92rem; font-weight: 700; margin-bottom: 16px; }
+    .footer-col ul li { margin-bottom: 9px; }
+    .footer-col ul li a { font-size: 0.83rem; color: rgba(255,255,255,0.6); transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--green-light); }
+    .footer-bottom { max-width: 1200px; margin: 20px auto 0; display: flex; justify-content: space-between; font-size: 0.8rem; color: rgba(255,255,255,0.4); flex-wrap: wrap; gap: 8px; }
+
+    @keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+
+    @media (max-width: 992px) { .footer-inner { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 768px) {
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 68px; left: 0; right: 0; background: white; padding: 20px; border-bottom: 1px solid var(--border); }
+      .nav-links.open { display: flex; }
+      .hamburger { display: block; }
+      .footer-inner { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .search-bar { width: 160px; }
+      .search-dropdown, .course-popup { width: 270px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">Nexus<span>Code</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="courses.html" class="active">Courses</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html" class="btn-nav"><i class="fa fa-sign-in-alt"></i> Login</a></li>
+    </ul>
+
+    <!-- SEARCH BAR -->
+    <div class="search-wrap" id="searchWrap">
+      <div class="search-bar">
+        <i class="fa fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search courses…"
+               onfocus="openSearch()" oninput="filterSearch(this.value)" autocomplete="off"/>
+      </div>
+
+      <!-- Dropdown -->
+      <div class="search-dropdown" id="searchDropdown">
+        <div class="sd-header">Click a course for quick info</div>
+        <div class="sd-item" onclick="showPopup('webdev')">
+          <div class="sd-ico" style="background:#e0faf0">🌐</div>
+          <div class="sd-info"><strong>Web Development</strong><span>HTML • CSS • JS • React</span></div>
+        </div>
+        <div class="sd-item" onclick="showPopup('python')">
+          <div class="sd-ico" style="background:#fef9e7">🐍</div>
+          <div class="sd-info"><strong>Python Basics</strong><span>Python • OOP • Projects</span></div>
+        </div>
+        <div class="sd-item" onclick="showPopup('ai')">
+          <div class="sd-ico" style="background:#eef2ff">🤖</div>
+          <div class="sd-info"><strong>AI &amp; Machine Learning</strong><span>ML • Neural Networks</span></div>
+        </div>
+        <div class="sd-item" onclick="showPopup('uiux')">
+          <div class="sd-ico" style="background:#fff1f2">🎨</div>
+          <div class="sd-info"><strong>UI/UX Design</strong><span>Figma • Wireframes</span></div>
+        </div>
+        <div class="sd-item" onclick="showPopup('sql')">
+          <div class="sd-ico" style="background:#f0fdfa">🗄️</div>
+          <div class="sd-info"><strong>MySQL Database</strong><span>SQL • Queries • Design</span></div>
+        </div>
+        <div class="sd-item" onclick="showPopup('mobile')">
+          <div class="sd-ico" style="background:#f5f3ff">📱</div>
+          <div class="sd-info"><strong>Mobile App Dev</strong><span>React Native • Android</span></div>
+        </div>
+      </div>
+
+      <!-- Course Info Popup -->
+      <div class="course-popup" id="coursePopup">
+        <div class="cp-header">
+          <div class="cp-icon" id="cpIcon"></div>
+          <div><h4 id="cpTitle"></h4><p id="cpSub"></p></div>
+        </div>
+        <p class="cp-desc" id="cpDesc"></p>
+        <div class="cp-rows">
+          <div class="cp-row"><span>⏱ Duration</span><span id="cpDur"></span></div>
+          <div class="cp-row"><span>📊 Level</span><span id="cpLvl"></span></div>
+          <div class="cp-row"><span>⭐ Rating</span><span id="cpRat"></span></div>
+          <div class="cp-row"><span>👨‍🎓 Students</span><span id="cpStu"></span></div>
+          <div class="cp-row"><span>💰 Price</span><span id="cpPrc"></span></div>
+        </div>
+        <div class="cp-foot">
+          <button class="cp-back" onclick="backToSearch()">← Back</button>
+          <button class="cp-enroll" onclick="openModal()">Enroll Now →</button>
+        </div>
+      </div>
+    </div>
+
+    <span class="hamburger" onclick="toggleNav()"><i class="fa fa-bars"></i></span>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="tag">All Courses</div>
+  <h1>Explore Our <span>Courses</span></h1>
+  <p>120+ expert-led courses in coding, design, AI and more. Click any course card to see details, or use the search bar above!</p>
+</section>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <div class="filter-inner">
+    <button class="filter-btn active" onclick="filterCourses('all', this)">All</button>
+    <button class="filter-btn" onclick="filterCourses('web', this)">🌐 Web Dev</button>
+    <button class="filter-btn" onclick="filterCourses('python', this)">🐍 Python</button>
+    <button class="filter-btn" onclick="filterCourses('ai', this)">🤖 AI &amp; ML</button>
+    <button class="filter-btn" onclick="filterCourses('design', this)">🎨 Design</button>
+    <button class="filter-btn" onclick="filterCourses('db', this)">🗄️ Database</button>
+    <button class="filter-btn" onclick="filterCourses('mobile', this)">📱 Mobile</button>
+    <span class="filter-count" id="filterCount">Showing 6 courses</span>
+  </div>
+</div>
+
+<!-- COURSES GRID -->
+<section class="courses-section">
+  <div class="courses-inner">
+    <div class="courses-grid" id="coursesGrid">
+
+      <div class="course-card" data-cat="web" onclick="showPopup('webdev')">
+        <div class="course-thumb t-web">
+          <span class="c-badge">Bestseller</span>🌐
+        </div>
+        <div class="c-body">
+          <h3>Full Stack Web Development</h3>
+          <p class="c-instructor"><i class="fa fa-user-tie"></i> Arjun Mehta</p>
+          <div class="c-meta">
+            <span><i class="fa fa-clock"></i> 48 hrs</span>
+            <span><i class="fa fa-star" style="color:#f59e0b"></i> 4.9</span>
+            <span><i class="fa fa-users"></i> 8,200</span>
+          </div>
+          <div class="c-footer">
+            <span class="c-price">₹999 <span class="old">₹2,499</span></span>
+            <button class="btn-enroll" onclick="event.stopPropagation();openModal()">Enroll</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card" data-cat="python" onclick="showPopup('python')">
+        <div class="course-thumb t-python">
+          <span class="c-badge new">New</span>🐍
+        </div>
+        <div class="c-body">
+          <h3>Python for Beginners</h3>
+          <p class="c-instructor"><i class="fa fa-user-tie"></i> Sneha Kulkarni</p>
+          <div class="c-meta">
+            <span><i class="fa fa-clock"></i> 30 hrs</span>
+            <span><i class="fa fa-star" style="color:#f59e0b"></i> 4.8</span>
+            <span><i class="fa fa-users"></i> 6,500</span>
+          </div>
+          <div class="c-footer">
+            <span class="c-price">₹799 <span class="old">₹1,999</span></span>
+            <button class="btn-enroll" onclick="event.stopPropagation();openModal()">Enroll</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card" data-cat="ai" onclick="showPopup('ai')">
+        <div class="course-thumb t-ai">
+          <span class="c-badge hot">🔥 Hot</span>🤖
+        </div>
+        <div class="c-body">
+          <h3>AI &amp; Machine Learning</h3>
+          <p class="c-instructor"><i class="fa fa-user-tie"></i> Dr. Rahul Iyer</p>
+          <div class="c-meta">
+            <span><i class="fa fa-clock"></i> 56 hrs</span>
+            <span><i class="fa fa-star" style="color:#f59e0b"></i> 4.9</span>
+            <span><i class="fa fa-users"></i> 5,100</span>
+          </div>
+          <div class="c-footer">
+            <span class="c-price">₹1,299 <span class="old">₹3,299</span></span>
+            <button class="btn-enroll" onclick="event.stopPropagation();openModal()">Enroll</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card" data-cat="design" onclick="showPopup('uiux')">
+        <div class="course-thumb t-uiux">
+          <span class="c-badge free">Free Trial</span>🎨
+        </div>
+        <div class="c-body">
+          <h3>UI/UX Design with Figma</h3>
+          <p class="c-instructor"><i class="fa fa-user-tie"></i> Pooja Sharma</p>
+          <div class="c-meta">
+            <span><i class="fa fa-clock"></i> 22 hrs</span>
+            <span><i class="fa fa-star" style="color:#f59e0b"></i> 4.7</span>
+            <span><i class="fa fa-users"></i> 3,800</span>
+          </div>
+          <div class="c-footer">
+            <span class="c-price">₹699 <span class="old">₹1,799</span></span>
+            <button class="btn-enroll" onclick="event.stopPropagation();openModal()">Enroll</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card" data-cat="db" onclick="showPopup('sql')">
+        <div class="course-thumb t-sql">
+          <span class="c-badge">Popular</span>🗄️
+        </div>
+        <div class="c-body">
+          <h3>MySQL Database Mastery</h3>
+          <p class="c-instructor"><i class="fa fa-user-tie"></i> Vikram Patil</p>
+          <div class="c-meta">
+            <span><i class="fa fa-clock"></i> 18 hrs</span>
+            <span><i class="fa fa-star" style="color:#f59e0b"></i> 4.6</span>
+            <span><i class="fa fa-users"></i> 2,900</span>
+          </div>
+          <div class="c-footer">
+            <span class="c-price">₹599 <span class="old">₹1,499</span></span>
+            <button class="btn-enroll" onclick="event.stopPropagation();openModal()">Enroll</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="course-card" data-cat="mobile" onclick="showPopup('mobile')">
+        <div class="course-thumb t-mobile">
+          <span class="c-badge new">New</span>📱
+        </div>
+        <div class="c-body">
+          <h3>Mobile App Development</h3>
+          <p class="c-instructor"><i class="fa fa-user-tie"></i> Neha Joshi</p>
+          <div class="c-meta">
+            <span><i class="fa fa-clock"></i> 38 hrs</span>
+            <span><i class="fa fa-star" style="color:#f59e0b"></i> 4.7</span>
+            <span><i class="fa fa-users"></i> 2,100</span>
+          </div>
+          <div class="c-footer">
+            <span class="c-price">₹1,099 <span class="old">₹2,799</span></span>
+            <button class="btn-enroll" onclick="event.stopPropagation();openModal()">Enroll</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- COURSE TABLE -->
+<section class="table-section">
+  <div class="table-inner">
+    <div class="table-title">📋 All Courses at a Glance</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th>Course</th><th>Instructor</th>
+            <th>Duration</th><th>Level</th><th>Rating</th><th>Price</th><th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td><strong>🌐 Full Stack Web Dev</strong></td><td>Arjun Mehta</td><td>48 hrs</td><td><span class="lvl lvl-i">Intermediate</span></td><td>⭐ 4.9</td><td>₹999</td><td><a href="#" class="tbl-link" onclick="openModal();return false;">Enroll</a></td></tr>
+          <tr><td>2</td><td><strong>🐍 Python for Beginners</strong></td><td>Sneha Kulkarni</td><td>30 hrs</td><td><span class="lvl lvl-b">Beginner</span></td><td>⭐ 4.8</td><td>₹799</td><td><a href="#" class="tbl-link" onclick="openModal();return false;">Enroll</a></td></tr>
+          <tr><td>3</td><td><strong>🤖 AI &amp; Machine Learning</strong></td><td>Dr. Rahul Iyer</td><td>56 hrs</td><td><span class="lvl lvl-a">Advanced</span></td><td>⭐ 4.9</td><td>₹1,299</td><td><a href="#" class="tbl-link" onclick="openModal();return false;">Enroll</a></td></tr>
+          <tr><td>4</td><td><strong>🎨 UI/UX Design</strong></td><td>Pooja Sharma</td><td>22 hrs</td><td><span class="lvl lvl-b">Beginner</span></td><td>⭐ 4.7</td><td>₹699</td><td><a href="#" class="tbl-link" onclick="openModal();return false;">Enroll</a></td></tr>
+          <tr><td>5</td><td><strong>🗄️ MySQL Database</strong></td><td>Vikram Patil</td><td>18 hrs</td><td><span class="lvl lvl-i">Intermediate</span></td><td>⭐ 4.6</td><td>₹599</td><td><a href="#" class="tbl-link" onclick="openModal();return false;">Enroll</a></td></tr>
+          <tr><td>6</td><td><strong>📱 Mobile App Dev</strong></td><td>Neha Joshi</td><td>38 hrs</td><td><span class="lvl lvl-i">Intermediate</span></td><td>⭐ 4.7</td><td>₹1,099</td><td><a href="#" class="tbl-link" onclick="openModal();return false;">Enroll</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ENROLL MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>📝 Enroll in Course</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <form onsubmit="submitEnroll(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" placeholder="Aarav" required/>
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" placeholder="Sharma" required/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="aarav@email.com" required/>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" placeholder="+91 98765 43210"/>
+        </div>
+        <div class="form-group">
+          <label for="course">Select Course</label>
+          <select id="course" required>
+            <option value="">-- Choose a course --</option>
+            <option>Full Stack Web Development – ₹999</option>
+            <option>Python for Beginners – ₹799</option>
+            <option>AI &amp; Machine Learning – ₹1,299</option>
+            <option>UI/UX Design – ₹699</option>
+            <option>MySQL Database – ₹599</option>
+            <option>Mobile App Dev – ₹1,099</option>
+          </select>
+        </div>
+        <div class="modal-footer-btns">
+          <button type="button" class="btn-cancel" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="btn-submit">Confirm Enrollment 🎉</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">Nexus<span style="color:var(--green-main)">Code</span></div>
+      <p>Empowering learners worldwide with quality coding education.</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="courses.html">Courses</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Courses</h4>
+      <ul>
+        <li><a href="#">Web Development</a></li>
+        <li><a href="#">Python</a></li>
+        <li><a href="#">AI &amp; ML</a></li>
+        <li><a href="#">UI/UX Design</a></li>
+        <li><a href="#">MySQL</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="contact.html">Help Center</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+        <li><a href="#">Refund Policy</a></li>
+        <li><a href="#">FAQs</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2025 NexusCode. All rights reserved.</span>
+    <span>Made with <span style="color:var(--green-light)">♥</span> for learners worldwide.</span>
+  </div>
+</footer>
+
+<script>
+  /* NAV */
+  function toggleNav() { document.getElementById('navLinks').classList.toggle('open'); }
+
+  /* COURSE DATA */
+  const courseData = {
+    webdev: { icon:'🌐', bg:'#e0faf0', title:'Web Development',       sub:'HTML • CSS • JS • React',         desc:'Build modern responsive websites from scratch. Covers HTML5, CSS3, JavaScript ES6+, and React with 5 real projects.',  dur:'48 Hours', lvl:'Intermediate', rat:'⭐ 4.9/5', stu:'8,200+', prc:'₹999' },
+    python: { icon:'🐍', bg:'#fef9e7', title:'Python for Beginners',  sub:'Python • OOP • File Handling',    desc:'Start coding with Python. Learn variables, loops, functions, OOP, file handling and build 3 mini projects.',             dur:'30 Hours', lvl:'Beginner',     rat:'⭐ 4.8/5', stu:'6,500+', prc:'₹799' },
+    ai:     { icon:'🤖', bg:'#eef2ff', title:'AI & Machine Learning', sub:'ML • Deep Learning • Python',     desc:'Understand AI concepts, build ML models, work with neural networks, scikit-learn and real-world datasets.',            dur:'56 Hours', lvl:'Advanced',     rat:'⭐ 4.9/5', stu:'5,100+', prc:'₹1,299' },
+    uiux:   { icon:'🎨', bg:'#fff1f2', title:'UI/UX Design',          sub:'Figma • Wireframes • Prototyping', desc:'Design beautiful user interfaces. Learn Figma, wireframing, prototyping, color theory and design systems.',          dur:'22 Hours', lvl:'Beginner',     rat:'⭐ 4.7/5', stu:'3,800+', prc:'₹699' },
+    sql:    { icon:'🗄️', bg:'#f0fdfa', title:'MySQL Database',        sub:'SQL • Queries • DB Design',       desc:'Master MySQL — write complex queries, design schemas, use joins, indexes and manage real databases end-to-end.',       dur:'18 Hours', lvl:'Intermediate', rat:'⭐ 4.6/5', stu:'2,900+', prc:'₹599' },
+    mobile: { icon:'📱', bg:'#f5f3ff', title:'Mobile App Dev',        sub:'React Native • Android',          desc:'Build cross-platform mobile apps with React Native. Covers navigation, APIs, device features and app deployment.',    dur:'38 Hours', lvl:'Intermediate', rat:'⭐ 4.7/5', stu:'2,100+', prc:'₹1,099' },
+  };
+
+  /* SEARCH */
+  function openSearch() {
+    document.getElementById('searchDropdown').classList.add('show');
+    document.getElementById('coursePopup').classList.remove('show');
+  }
+  function filterSearch(val) {
+    document.querySelectorAll('.sd-item').forEach(el => {
+      el.style.display = el.innerText.toLowerCase().includes(val.toLowerCase()) ? 'flex' : 'none';
+    });
+    document.getElementById('searchDropdown').classList.add('show');
+    document.getElementById('coursePopup').classList.remove('show');
+  }
+  function showPopup(key) {
+    const c = courseData[key]; if (!c) return;
+    document.getElementById('cpIcon').textContent       = c.icon;
+    document.getElementById('cpIcon').style.background = c.bg;
+    document.getElementById('cpTitle').textContent     = c.title;
+    document.getElementById('cpSub').textContent       = c.sub;
+    document.getElementById('cpDesc').textContent      = c.desc;
+    document.getElementById('cpDur').textContent       = c.dur;
+    document.getElementById('cpLvl').textContent       = c.lvl;
+    document.getElementById('cpRat').textContent       = c.rat;
+    document.getElementById('cpStu').textContent       = c.stu;
+    document.getElementById('cpPrc').textContent       = c.prc;
+    document.getElementById('searchDropdown').classList.remove('show');
+    document.getElementById('coursePopup').classList.add('show');
+  }
+  function backToSearch() {
+    document.getElementById('coursePopup').classList.remove('show');
+    document.getElementById('searchDropdown').classList.add('show');
+  }
+  document.addEventListener('click', function(e) {
+    const wrap = document.getElementById('searchWrap');
+    if (!wrap.contains(e.target)) {
+      document.getElementById('searchDropdown').classList.remove('show');
+      document.getElementById('coursePopup').classList.remove('show');
+    }
+  });
+
+  /* FILTER */
+  function filterCourses(cat, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    let count = 0;
+    document.querySelectorAll('.course-card').forEach(c => {
+      const show = cat === 'all' || c.dataset.cat === cat;
+      c.style.display = show ? 'block' : 'none';
+      if (show) count++;
+    });
+    document.getElementById('filterCount').textContent = `Showing ${count} course${count !== 1 ? 's' : ''}`;
+  }
+
+  /* MODAL */
+  function openModal() {
+    document.getElementById('modalOverlay').classList.add('show');
+    document.getElementById('searchDropdown').classList.remove('show');
+    document.getElementById('coursePopup').classList.remove('show');
+  }
+  function closeModal() { document.getElementById('modalOverlay').classList.remove('show'); }
+  function submitEnroll(e) {
+    e.preventDefault();
+    closeModal();
+    alert('🎉 Enrolled successfully! Check your email for details.');
+    e.target.reset();
+  }
+  document.getElementById('modalOverlay').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Login or Register to NexusCode – Access your courses and dashboard."/>
+  <meta name="keywords" content="NexusCode login, register, sign in, student portal"/>
+  <meta name="author" content="NexusCode Team"/>
+  <title>NexusCode | Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root{--green-dark:#0a6640;--green-main:#16a864;--green-light:#3dd68c;--green-pale:#e6f9f0;--white:#ffffff;--off-white:#f4fdf8;--text-dark:#0d2b1e;--text-mid:#2e6b4e;--text-muted:#6b8f7e;--border:#c3e8d5;--shadow:0 8px 40px rgba(10,102,64,0.13);--radius:14px}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',sans-serif;background:var(--off-white);color:var(--text-dark);overflow-x:hidden;min-height:100vh}
+    a{text-decoration:none;color:inherit} ul{list-style:none}
+
+    /* NAV */
+    nav{position:fixed;top:0;left:0;width:100%;z-index:999;background:rgba(255,255,255,0.95);backdrop-filter:blur(14px);border-bottom:1.5px solid var(--border);box-shadow:0 2px 24px rgba(22,168,100,0.07)}
+    .nav-inner{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:68px}
+    .logo{font-family:'Syne',sans-serif;font-size:1.65rem;font-weight:800;color:var(--green-dark);letter-spacing:-1px}
+    .logo span{color:var(--green-main)}
+    .nav-links{display:flex;align-items:center;gap:8px}
+    .nav-links a{padding:8px 16px;border-radius:30px;font-size:0.92rem;font-weight:500;color:var(--text-mid);transition:background 0.2s,color 0.2s}
+    .nav-links a:hover,.nav-links a.active{background:var(--green-pale);color:var(--green-dark)}
+    .nav-links .btn-nav{background:var(--green-main);color:var(--white);padding:9px 22px;border-radius:30px;font-weight:600}
+    .nav-links .btn-nav:hover{background:var(--green-dark)}
+    .hamburger{display:none;font-size:1.5rem;cursor:pointer;color:var(--green-dark)}
+
+    /* PAGE LAYOUT */
+    .auth-page{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;padding-top:68px}
+
+    /* LEFT PANEL */
+    .auth-left{background:linear-gradient(145deg,var(--green-dark),#0d8050,var(--green-main));padding:60px 50px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+    .auth-left::before{content:'';position:absolute;top:-80px;right:-80px;width:300px;height:300px;background:rgba(255,255,255,0.06);border-radius:50%}
+    .auth-left::after{content:'';position:absolute;bottom:-100px;left:-60px;width:260px;height:260px;background:rgba(255,255,255,0.04);border-radius:50%}
+    .auth-left h2{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:800;color:white;line-height:1.2;margin-bottom:18px;position:relative;z-index:1}
+    .auth-left h2 span{color:var(--green-light)}
+    .auth-left p{color:rgba(255,255,255,0.8);font-size:0.97rem;line-height:1.75;margin-bottom:36px;position:relative;z-index:1}
+    .feature-list{display:flex;flex-direction:column;gap:14px;position:relative;z-index:1}
+    .feature-item{display:flex;align-items:center;gap:12px;color:rgba(255,255,255,0.9);font-size:0.9rem}
+    .feature-item i{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-size:0.82rem;color:var(--green-light);flex-shrink:0}
+    .left-stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;position:relative;z-index:1}
+    .left-stat{background:rgba(255,255,255,0.1);border-radius:12px;padding:16px;text-align:center;border:1px solid rgba(255,255,255,0.12)}
+    .left-stat strong{display:block;font-family:'Space Mono',monospace;font-size:1.4rem;color:white;font-weight:700}
+    .left-stat span{font-size:0.78rem;color:rgba(255,255,255,0.7);margin-top:3px;display:block}
+
+    /* RIGHT PANEL */
+    .auth-right{padding:50px 50px;display:flex;flex-direction:column;justify-content:center;background:var(--white)}
+    .auth-right .brand{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:var(--green-dark);margin-bottom:8px}
+    .auth-right .brand span{color:var(--green-main)}
+
+    /* TABS */
+    .auth-tabs{display:flex;background:var(--off-white);border-radius:30px;padding:4px;margin-bottom:32px;margin-top:22px;border:1.5px solid var(--border)}
+    .tab-btn{flex:1;padding:10px;border:none;background:transparent;border-radius:28px;font-size:0.9rem;font-weight:600;cursor:pointer;color:var(--text-muted);transition:all 0.2s}
+    .tab-btn.active{background:var(--green-main);color:white;box-shadow:0 2px 12px rgba(22,168,100,0.3)}
+
+    /* FORM */
+    .auth-form{display:none}
+    .auth-form.active{display:block;animation:fadeUp 0.25s ease}
+    .form-group{margin-bottom:18px}
+    .form-group label{display:block;font-size:0.84rem;font-weight:600;color:var(--text-mid);margin-bottom:7px}
+    .input-wrap{position:relative}
+    .input-wrap i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-muted);font-size:0.88rem}
+    .input-wrap input{width:100%;padding:12px 14px 12px 40px;border:1.5px solid var(--border);border-radius:var(--radius);font-size:0.9rem;color:var(--text-dark);outline:none;transition:border 0.2s;font-family:'Inter',sans-serif;background:var(--off-white)}
+    .input-wrap input:focus{border-color:var(--green-main);box-shadow:0 0 0 3px rgba(22,168,100,0.1);background:white}
+    .input-wrap .toggle-pw{position:absolute;right:14px;top:50%;transform:translateY(-50%);cursor:pointer;color:var(--text-muted);font-size:0.88rem;left:auto}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .form-options{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+    .checkbox-label{display:flex;align-items:center;gap:8px;font-size:0.84rem;color:var(--text-muted);cursor:pointer}
+    .checkbox-label input{accent-color:var(--green-main);width:15px;height:15px}
+    .forgot-link{font-size:0.84rem;color:var(--green-main);font-weight:600}
+    .forgot-link:hover{text-decoration:underline}
+    .btn-auth{width:100%;background:var(--green-main);color:white;border:none;border-radius:30px;padding:14px;font-size:1rem;font-weight:700;cursor:pointer;transition:background 0.2s,transform 0.15s;display:flex;align-items:center;justify-content:center;gap:8px}
+    .btn-auth:hover{background:var(--green-dark);transform:translateY(-1px)}
+    .divider{text-align:center;margin:20px 0;font-size:0.83rem;color:var(--text-muted);position:relative}
+    .divider::before,.divider::after{content:'';position:absolute;top:50%;width:42%;height:1px;background:var(--border)}
+    .divider::before{left:0} .divider::after{right:0}
+    .social-login{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .btn-social{padding:11px;border:1.5px solid var(--border);border-radius:var(--radius);background:white;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-size:0.85rem;font-weight:600;color:var(--text-dark);transition:background 0.2s,border 0.2s}
+    .btn-social:hover{background:var(--green-pale);border-color:var(--green-main)}
+    .btn-social .g-icon{color:#ea4335} .btn-social .gh-icon{color:#333}
+    .switch-msg{text-align:center;margin-top:20px;font-size:0.85rem;color:var(--text-muted)}
+    .switch-msg a{color:var(--green-main);font-weight:600}
+    .switch-msg a:hover{text-decoration:underline}
+    .success-toast{display:none;background:#d1fae5;border:1.5px solid #6ee7b7;border-radius:var(--radius);padding:12px 16px;text-align:center;color:#065f46;font-weight:600;font-size:0.88rem;margin-top:14px}
+    .success-toast.show{display:block}
+
+    /* LOADING OVERLAY */
+    .loading-overlay{display:none;position:fixed;inset:0;background:rgba(255,255,255,0.85);backdrop-filter:blur(6px);z-index:9999;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+    .loading-overlay.show{display:flex}
+    .spinner{width:52px;height:52px;border:4px solid var(--border);border-top-color:var(--green-main);border-radius:50%;animation:spin .8s linear infinite}
+    .loading-overlay p{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--green-dark)}
+
+    /* FOOTER */
+    footer{background:var(--text-dark);color:rgba(255,255,255,0.75);padding:36px 28px 20px}
+    .footer-bottom-only{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;font-size:0.8rem;color:rgba(255,255,255,0.4);flex-wrap:wrap;gap:8px}
+    .footer-bottom-links{display:flex;gap:20px}
+    .footer-bottom-links a{color:rgba(255,255,255,0.5);font-size:0.8rem;transition:color 0.2s}
+    .footer-bottom-links a:hover{color:var(--green-light)}
+
+    @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @media(max-width:900px){.auth-page{grid-template-columns:1fr}.auth-left{display:none}.auth-right{padding:100px 28px 50px}}
+    @media(max-width:768px){.nav-links{display:none;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:white;padding:20px;border-bottom:1px solid var(--border)}.nav-links.open{display:flex}.hamburger{display:block}.form-row{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+
+<!-- LOADING OVERLAY -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner"></div>
+  <p>Creating your account…</p>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">Nexus<span>Code</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="courses.html">Courses</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="login.html" class="btn-nav active"><i class="fa fa-sign-in-alt"></i> Login</a></li>
+    </ul>
+    <span class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')"><i class="fa fa-bars"></i></span>
+  </div>
+</nav>
+
+<!-- AUTH PAGE -->
+<div class="auth-page">
+
+  <!-- LEFT PANEL -->
+  <div class="auth-left">
+    <h2>Start Your<br><span>Coding Journey</span><br>Today 🚀</h2>
+    <p>Join 25,000+ learners who are already building real skills with NexusCode.</p>
+    <div class="feature-list">
+      <div class="feature-item"><i class="fa fa-check"></i> Access 120+ expert-led courses</div>
+      <div class="feature-item"><i class="fa fa-check"></i> Build real projects from day one</div>
+      <div class="feature-item"><i class="fa fa-check"></i> Get industry-recognised certificates</div>
+      <div class="feature-item"><i class="fa fa-check"></i> Learn at your own pace, anytime</div>
+      <div class="feature-item"><i class="fa fa-check"></i> Live code editor in the browser</div>
+      <div class="feature-item"><i class="fa fa-check"></i> Lifetime access after enrollment</div>
+    </div>
+    <div class="left-stats">
+      <div class="left-stat"><strong>25K+</strong><span>Students</span></div>
+      <div class="left-stat"><strong>120+</strong><span>Courses</span></div>
+      <div class="left-stat"><strong>98%</strong><span>Satisfaction</span></div>
+      <div class="left-stat"><strong>40+</strong><span>Instructors</span></div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="auth-right">
+    <div class="brand">Nexus<span>Code</span></div>
+    <p style="font-size:0.88rem;color:var(--text-muted)">Your learning portal — sign in or create a free account.</p>
+
+    <!-- TABS -->
+    <div class="auth-tabs">
+      <button class="tab-btn active" onclick="switchTab('login')">Sign In</button>
+      <button class="tab-btn" onclick="switchTab('register')">Register</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div class="auth-form active" id="loginForm">
+      <form onsubmit="handleLogin(event)" novalidate>
+        <div class="form-group">
+          <label for="lemail">Email Address</label>
+          <div class="input-wrap">
+            <i class="fa fa-envelope"></i>
+            <input type="email" id="lemail" placeholder="aarav@email.com" required/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="lpassword">Password</label>
+          <div class="input-wrap">
+            <i class="fa fa-lock"></i>
+            <input type="password" id="lpassword" placeholder="Enter your password" required/>
+            <i class="fa fa-eye toggle-pw" onclick="togglePw('lpassword',this)" title="Show/Hide password"></i>
+          </div>
+        </div>
+        <div class="form-options">
+          <label class="checkbox-label">
+            <input type="checkbox" id="rememberMe"/> Remember me
+          </label>
+          <a href="#" class="forgot-link">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn-auth"><i class="fa fa-sign-in-alt"></i> Sign In</button>
+        <div class="success-toast" id="loginSuccess">🎉 Welcome back! Redirecting to your dashboard…</div>
+      </form>
+      <div class="divider">or continue with</div>
+      <div class="social-login">
+        <button class="btn-social" onclick="socialLogin('Google')"><i class="fab fa-google g-icon"></i> Google</button>
+        <button class="btn-social" onclick="socialLogin('GitHub')"><i class="fab fa-github gh-icon"></i> GitHub</button>
+      </div>
+      <p class="switch-msg">Don't have an account? <a href="#" onclick="switchTab('register')">Register free</a></p>
+    </div>
+
+    <!-- REGISTER FORM -->
+    <div class="auth-form" id="registerForm">
+      <form onsubmit="handleRegister(event)" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="rfname">First Name</label>
+            <div class="input-wrap">
+              <i class="fa fa-user"></i>
+              <input type="text" id="rfname" placeholder="Aarav" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="rlname">Last Name</label>
+            <div class="input-wrap">
+              <i class="fa fa-user"></i>
+              <input type="text" id="rlname" placeholder="Sharma" required/>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="remail">Email Address</label>
+          <div class="input-wrap">
+            <i class="fa fa-envelope"></i>
+            <input type="email" id="remail" placeholder="aarav@email.com" required/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="rphone">Phone Number</label>
+          <div class="input-wrap">
+            <i class="fa fa-phone"></i>
+            <input type="tel" id="rphone" placeholder="+91 98765 43210"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="rpassword">Password</label>
+            <div class="input-wrap">
+              <i class="fa fa-lock"></i>
+              <input type="password" id="rpassword" placeholder="Min. 8 characters" required/>
+              <i class="fa fa-eye toggle-pw" onclick="togglePw('rpassword',this)"></i>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="rconfirm">Confirm Password</label>
+            <div class="input-wrap">
+              <i class="fa fa-lock"></i>
+              <input type="password" id="rconfirm" placeholder="Repeat password" required/>
+              <i class="fa fa-eye toggle-pw" onclick="togglePw('rconfirm',this)"></i>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="rgoal">Learning Goal</label>
+          <div class="input-wrap" style="position:relative">
+            <i class="fa fa-graduation-cap"></i>
+            <select id="rgoal" style="width:100%;padding:12px 14px 12px 40px;border:1.5px solid var(--border);border-radius:var(--radius);font-size:0.9rem;color:var(--text-dark);outline:none;font-family:'Inter',sans-serif;background:var(--off-white);appearance:none">
+              <option value="">-- What do you want to learn? --</option>
+              <option>Web Development</option>
+              <option>Python Programming</option>
+              <option>AI &amp; Machine Learning</option>
+              <option>UI/UX Design</option>
+              <option>Database / SQL</option>
+              <option>Mobile App Development</option>
+            </select>
+          </div>
+        </div>
+        <label class="checkbox-label" style="margin-bottom:18px">
+          <input type="checkbox" id="agreeTerms" required/>
+          I agree to the <a href="#" style="color:var(--green-main)">Terms of Use</a> &amp; <a href="#" style="color:var(--green-main)">Privacy Policy</a>
+        </label>
+        <!-- ✅ THIS BUTTON NOW REDIRECTS TO success.html -->
+        <button type="submit" class="btn-auth"><i class="fa fa-user-plus"></i> Create Free Account</button>
+        <div class="success-toast" id="registerSuccess">✅ Account created! Redirecting…</div>
+      </form>
+      <div class="divider">or sign up with</div>
+      <div class="social-login">
+        <button class="btn-social" onclick="socialLogin('Google')"><i class="fab fa-google g-icon"></i> Google</button>
+        <button class="btn-social" onclick="socialLogin('GitHub')"><i class="fab fa-github gh-icon"></i> GitHub</button>
+      </div>
+      <p class="switch-msg">Already have an account? <a href="#" onclick="switchTab('login')">Sign in</a></p>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-bottom-only">
+    <span>&copy; 2025 NexusCode. All rights reserved.</span>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="contact.html">Support</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function switchTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active', (i===0 && tab==='login') || (i===1 && tab==='register')));
+    document.getElementById('loginForm').classList.toggle('active', tab === 'login');
+    document.getElementById('registerForm').classList.toggle('active', tab === 'register');
+  }
+
+  function togglePw(id, icon) {
+    const inp = document.getElementById(id);
+    if (inp.type === 'password') { inp.type = 'text'; icon.classList.replace('fa-eye','fa-eye-slash'); }
+    else { inp.type = 'password'; icon.classList.replace('fa-eye-slash','fa-eye'); }
+  }
+
+  function handleLogin(e) {
+    e.preventDefault();
+    const toast = document.getElementById('loginSuccess');
+    toast.classList.add('show');
+    setTimeout(() => { toast.classList.remove('show'); window.location.href = 'index.html'; }, 2500);
+  }
+
+  function handleRegister(e) {
+    e.preventDefault();
+    const pw  = document.getElementById('rpassword').value;
+    const cf  = document.getElementById('rconfirm').value;
+    const fname = document.getElementById('rfname').value.trim();
+
+    if (pw !== cf)  { alert('❌ Passwords do not match!'); return; }
+    if (!document.getElementById('agreeTerms').checked) { alert('Please agree to the Terms of Use.'); return; }
+
+    // Show toast + loading overlay, then redirect to success page
+    document.getElementById('registerSuccess').classList.add('show');
+    document.getElementById('loadingOverlay').classList.add('show');
+
+    // Pass first name to success page via sessionStorage
+    sessionStorage.setItem('nc_user_name', fname || 'Learner');
+
+    setTimeout(() => {
+      window.location.href = 'success.html';
+    }, 1800);
+  }
+
+  function socialLogin(provider) {
+    alert(`🔗 Redirecting to ${provider} login… (demo only)`);
+  }
+</script>
+</body>
+</html>
